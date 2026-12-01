@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+<meta name="robots" content="noindex,nofollow">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MaSU SALON — イベント作成</title>
@@ -110,7 +111,17 @@
 
 <script>
 const API_BASE = 'https://masu-salon.keisukendo414.workers.dev';
-const API_KEY = 'b406a08d4f5ab121e7e02bfb57e1d69e7cb4e7e5f706f2bf8d5695edbbfb926b';
+// 管理APIの鍵はページに書かない（公開されると誰でもLINE一斉配信・決済リンク作成ができてしまう）。
+// 使うたびに入力し、このタブを閉じるまでだけ保持する
+const API_KEY = (() => {
+  let k = '';
+  try { k = sessionStorage.getItem('masuSalonApiKey') || ''; } catch (e) {}
+  if (!k) {
+    k = (window.prompt('管理APIの鍵を入力してください（保存はこのタブの間だけ）') || '').trim();
+    try { if (k) sessionStorage.setItem('masuSalonApiKey', k); } catch (e) {}
+  }
+  return k;
+})();
 const LINE_ACCOUNT_ID = '41eb2d20-bebb-4ad5-b153-d1f0e2f2c3ef';
 const AUTOMATION_ID = '9e72b54f-a36f-4090-8b7d-7f69436f384c'; // 参加申込返信
 

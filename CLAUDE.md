@@ -8,7 +8,7 @@
 - LINE Bot: `@412jqsnb`
 
 ## APIキー（使用時はコードに直接書かない）
-- LINE Harness API Key: `b406a08d4f5ab121e7e02bfb57e1d69e7cb4e7e5f706f2bf8d5695edbbfb926b`
+- LINE Harness API Key: `（鍵はここに書かない。wrangler secret で管理）`
 - LINE Account ID: `41eb2d20-bebb-4ad5-b153-d1f0e2f2c3ef`
 - Stripe Secret Key: Cloudflare Worker secretに設定済み
 
