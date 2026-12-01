@@ -1,0 +1,6 @@
+# 公開しないもの（運営用ツール・開発メモ・ローカル設定）
+event-creator.html
+CLAUDE.md
+*.md
+.wrangler/
+.DS_Store
